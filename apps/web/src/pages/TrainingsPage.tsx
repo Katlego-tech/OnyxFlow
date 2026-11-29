@@ -136,33 +136,33 @@ export function TrainingsPage() {
             <CardTitle>Scheduled sessions</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="overflow-x-auto">
+            <div className="@container overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow>
                     <TableHead>Focus</TableHead>
-                    <TableHead>Team</TableHead>
-                    <TableHead>Players</TableHead>
-                    <TableHead>Created</TableHead>
-                    <TableHead className="w-56">Length</TableHead>
+                    <TableHead className="hidden @lg:table-cell">Team</TableHead>
+                    <TableHead className="hidden @2xl:table-cell">Players</TableHead>
+                    <TableHead className="hidden @3xl:table-cell">Created</TableHead>
+                    <TableHead className="@xl:w-56">Length</TableHead>
                     <TableHead className="w-24 text-right">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {rows.map((session, index) => (
                     <TableRow key={session.id}>
-                      <TableCell className="font-medium">{session.focus}</TableCell>
-                      <TableCell>
+                      <TableCell className="font-medium whitespace-normal">{session.focus}</TableCell>
+                      <TableCell className="hidden @lg:table-cell">
                         {session.team === null ? (
                           <Badge variant="outline">No team</Badge>
                         ) : (
                           (teamNames.get(session.team) ?? `Team ${session.team}`)
                         )}
                       </TableCell>
-                      <TableCell className="tabular text-muted-foreground font-mono text-xs">
+                      <TableCell className="tabular text-muted-foreground hidden font-mono text-xs @2xl:table-cell">
                         {session.players.length}
                       </TableCell>
-                      <TableCell className="tabular text-muted-foreground font-mono text-xs">
+                      <TableCell className="tabular text-muted-foreground hidden font-mono text-xs @3xl:table-cell">
                         {formatDate(session.created_at)}
                       </TableCell>
                       <TableCell>

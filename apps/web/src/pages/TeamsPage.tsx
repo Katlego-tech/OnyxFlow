@@ -117,15 +117,15 @@ export function TeamsPage() {
             <CardTitle>All teams</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="overflow-x-auto">
+            <div className="@container overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow>
                     <TableHead>Team</TableHead>
-                    <TableHead>Coach</TableHead>
-                    <TableHead>Owner</TableHead>
-                    <TableHead>Created</TableHead>
-                    <TableHead className="w-56">Squad</TableHead>
+                    <TableHead className="hidden @2xs:table-cell">Coach</TableHead>
+                    <TableHead className="hidden @2xl:table-cell">Owner</TableHead>
+                    <TableHead className="hidden @3xl:table-cell">Created</TableHead>
+                    <TableHead className="px-1 @xl:w-56 @xl:px-2">Squad</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -144,21 +144,21 @@ export function TeamsPage() {
                         }
                       }}
                     >
-                      <TableCell className="font-medium">{team.name}</TableCell>
-                      <TableCell>
+                      <TableCell className="font-medium whitespace-normal">{team.name}</TableCell>
+                      <TableCell className="hidden whitespace-normal @2xs:table-cell">
                         {team.current_coach ? (
                           team.current_coach.username
                         ) : (
                           <Badge variant="outline">Unassigned</Badge>
                         )}
                       </TableCell>
-                      <TableCell className="text-muted-foreground">
+                      <TableCell className="text-muted-foreground hidden @2xl:table-cell">
                         {team.admin_owner.username}
                       </TableCell>
-                      <TableCell className="tabular text-muted-foreground font-mono text-xs">
+                      <TableCell className="tabular text-muted-foreground hidden font-mono text-xs @3xl:table-cell">
                         {formatDate(team.created_at)}
                       </TableCell>
-                      <TableCell>
+                      <TableCell className="px-1 @xl:px-2">
                         <LoadBand
                           value={team.players.length}
                           max={largestSquad}

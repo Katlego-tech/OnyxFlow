@@ -185,20 +185,20 @@ export function TeamDetailPage() {
               No players on this sheet yet.
             </p>
           ) : (
-            <div className="overflow-x-auto">
+            <div className="@container overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow>
                     <TableHead>Player</TableHead>
-                    <TableHead>Club</TableHead>
-                    <TableHead className="w-56">Rating</TableHead>
+                    <TableHead className="hidden @md:table-cell">Club</TableHead>
+                    <TableHead className="@xl:w-56">Rating</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {data.players.map((player, index) => (
                     <TableRow key={player.id}>
-                      <TableCell className="font-medium">{player.user.username}</TableCell>
-                      <TableCell className="text-muted-foreground">
+                      <TableCell className="font-medium whitespace-normal">{player.user.username}</TableCell>
+                      <TableCell className="text-muted-foreground hidden @md:table-cell">
                         {player.team_name ?? '—'}
                       </TableCell>
                       <TableCell>

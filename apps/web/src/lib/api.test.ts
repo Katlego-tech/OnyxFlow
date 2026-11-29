@@ -165,4 +165,17 @@ describe('describeApiError', () => {
   it('falls back to something actionable when the body says nothing', () => {
     expect(describeApiError(500, null)).toContain('Try again')
   })
+
+  it('does not print an HTML error page for a 5xx', () => {
+    const html = '<!doctype html><html><body><h1>Server Error (500)</h1></body></html>'
+    expect(describeApiError(500, html)).toBe('The API failed on that request. Try again in a moment.')
+  })
+
+  it('does not print an HTML error page for a 404', () => {
+    expect(describeApiError(404, '  <html><h1>Not Found</h1></html>')).toBe('That is not here.')
+  })
+
+  it('still passes plain-text bodies through', () => {
+    expect(describeApiError(400, 'Bad gateway upstream.')).toBe('Bad gateway upstream.')
+  })
 })
