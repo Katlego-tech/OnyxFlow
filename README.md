@@ -103,7 +103,7 @@ Settings come from environment variables (or `backend/.env`; real environment va
 | :--- | :--- | :--- |
 | `DJANGO_DEBUG` | off | `1`/`true`/`yes`/`on` enables it. Local development only. |
 | `DJANGO_SECRET_KEY` | none | Required with DEBUG off; startup fails without it. With DEBUG on, a public dev-only key is used. |
-| `DJANGO_ALLOWED_HOSTS` | none | Comma-separated. Required with DEBUG off; with DEBUG on, `localhost`, `127.0.0.1`, `[::1]`. |
+| `DJANGO_ALLOWED_HOSTS` | none | Comma-separated. Required with DEBUG off; with DEBUG on, `localhost`, `127.0.0.1`, `[::1]`. `*` is accepted but is the operator's call, never a default. |
 | `DJANGO_CORS_ALLOWED_ORIGINS` | `http://localhost:5173`, `http://127.0.0.1:5173` | Comma-separated browser origins allowed to call the API. |
 
 **Deployment:** the secret key that used to be committed in `settings.py` is in git history and is burned.

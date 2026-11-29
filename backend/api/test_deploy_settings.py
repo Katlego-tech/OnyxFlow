@@ -55,6 +55,15 @@ class RealSettingsTests(SimpleTestCase):
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertIs(data['DEBUG'], False)
 
+    def test_falsy_debug_values_keep_debug_off(self):
+        for flag in ('false', '0', 'no', 'off', 'False'):
+            with self.subTest(flag=flag):
+                proc, data = run_settings(debug=flag, key='k' * 50, hosts='example.com')
+                self.assertEqual(proc.returncode, 0, proc.stderr)
+                self.assertIs(data['DEBUG'], False)
+                proc, _ = run_settings(debug=flag, key='', hosts='example.com')
+                self.assertIn('DJANGO_SECRET_KEY', proc.stderr)
+
     def test_debug_off_without_hosts_fails(self):
         proc, _ = run_settings(key='k' * 50, hosts='')
         self.assertNotEqual(proc.returncode, 0)

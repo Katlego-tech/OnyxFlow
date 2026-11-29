@@ -7,5 +7,7 @@ import os
 
 os.environ.setdefault('DJANGO_SECRET_KEY', 'insecure-test-suite-only-not-for-any-server')
 os.environ.setdefault('DJANGO_ALLOWED_HOSTS', 'testserver')
+# Empty, so a developer's backend/.env cannot change the origins the CORS tests expect.
+os.environ.setdefault('DJANGO_CORS_ALLOWED_ORIGINS', '')
 
 from .settings import *  # noqa: E402,F401,F403

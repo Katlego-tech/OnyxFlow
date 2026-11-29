@@ -160,5 +160,5 @@ _Last updated: 2026-11-29 — by Katlego (via Claude)_
   new sweep catches it.
 - 2026-11-29 — Katlego (via Claude) — T015/T016: settings read `DJANGO_DEBUG` (default off),
   `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS` and `DJANGO_CORS_ALLOWED_ORIGINS` from the
-  environment or `backend/.env`. Ten tests written first; seven failed against the old settings for
-  the targeted reason (the seed guard and allowed-origin tests passed already, as expected). 30 green.
+  environment or `backend/.env`. Eleven tests written first (one added after review); seven failed against the old settings for
+  the targeted reason (the seed guard and allowed-origin tests passed already, as expected). 31 green.
