@@ -57,6 +57,7 @@ You must have Python 3.11+ and `pip` installed.
 python -m venv venv
 source venv/bin/activate  # On macOS/Linux
 # .\venv\Scripts\activate  # On Windows
+```
 
 
 ### 3\. Install Dependencies
@@ -67,7 +68,16 @@ Install all required packages (Django, DRF, simplejwt, requests, etc.).
 pip install -r requirements.txt
 ```
 
-### 4\. Database Setup
+### 4\. Configure the Environment
+
+From the repo root, before any `manage.py` command (without it, DEBUG is off and startup
+fails for want of a `DJANGO_SECRET_KEY`):
+
+```bash
+cp backend/.env.example backend/.env   # turns DEBUG on for local development
+```
+
+### 5\. Database Setup
 
 Ensure your `settings.py` is configured correctly. **Note:** Due to the role changes, you must ensure the latest migrations are applied.
 
@@ -77,13 +87,27 @@ python manage.py makemigrations
 python manage.py migrate
 ```
 
-### 5\. Run the Server
+### 6\. Run the Server
 
 ```bash
 python manage.py runserver
 ```
 
 The API should now be running locally at `http://127.0.0.1:8000/api/`.
+
+### Configuration
+
+Settings come from environment variables (or `backend/.env`; real environment variables win).
+
+| Variable | Default | Notes |
+| :--- | :--- | :--- |
+| `DJANGO_DEBUG` | off | `1`/`true`/`yes`/`on` enables it. Local development only. |
+| `DJANGO_SECRET_KEY` | none | Required with DEBUG off; startup fails without it. With DEBUG on, a public dev-only key is used. |
+| `DJANGO_ALLOWED_HOSTS` | none | Comma-separated. Required with DEBUG off; with DEBUG on, `localhost`, `127.0.0.1`, `[::1]`. |
+| `DJANGO_CORS_ALLOWED_ORIGINS` | `http://localhost:5173`, `http://127.0.0.1:5173` | Comma-separated browser origins allowed to call the API. |
+
+**Deployment:** the secret key that used to be committed in `settings.py` is in git history and is burned.
+Every real deployment must generate a fresh `DJANGO_SECRET_KEY`.
 
 -----
 

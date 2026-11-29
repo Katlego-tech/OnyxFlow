@@ -248,10 +248,20 @@ Each user-story phase is ordered **Design → Tests FIRST (must FAIL) → Implem
 
 > The risks recorded in STATUS.md. None of these are frontend work; all of them are real.
 
-- [ ] T015 [POL] Move `SECRET_KEY` out of `backend/backend/settings.py` into the environment, and
+- [x] T015 [POL] Move `SECRET_KEY` out of `backend/backend/settings.py` into the environment, and
       turn `DEBUG` off outside development. `python-dotenv` is already a dependency and unused.
-- [ ] T016 [POL] Replace `CORS_ALLOW_ALL_ORIGINS = True` with an explicit allowlist read from the
+      Verify:  `pytest backend/api/test_deploy_settings.py` — the real settings module, run in a
+               subprocess per environment
+      Done:    `DJANGO_DEBUG` defaults to off; with it off, a missing `DJANGO_SECRET_KEY` or
+               `DJANGO_ALLOWED_HOSTS` raises `ImproperlyConfigured` at start. A public dev-only key
+               and localhost hosts apply only with `DEBUG` on. `backend/.env` (from
+               `backend/.env.example`) is loaded with python-dotenv; the suite uses
+               `backend.settings_test`. The old committed key is in history and is burned.
+- [x] T016 [POL] Replace `CORS_ALLOW_ALL_ORIGINS = True` with an explicit allowlist read from the
       environment, defaulting to the Vite dev origin.
+      Done:    `CORS_ALLOWED_ORIGINS` from `DJANGO_CORS_ALLOWED_ORIGINS`, defaulting to
+               `http://localhost:5173` and `http://127.0.0.1:5173`; an unknown origin gets no
+               `Access-Control-Allow-Origin` header (tested in-process).
 - [ ] T017 [POL] Decide whether `GET /api/teams/{id}/` should be readable by any authenticated user.
       `IsTeamOwner` returns `True` for all safe methods and `TeamDetailView` adds no role check, so
       a player can read any team by guessing an id.
