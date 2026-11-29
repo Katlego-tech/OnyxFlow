@@ -285,9 +285,18 @@ Each user-story phase is ordered **Design → Tests FIRST (must FAIL) → Implem
       cheaper question — "is there source here the repo does not have?" — catches the class that
       actually bit us, in milliseconds. The reasoning is recorded above `unversioned_sweep`.
 
-- [ ] T019 [POL] Give `apps/web` a visual pass in a real browser at 375px and 1440px, in both token
+- [x] T019 [POL] Give `apps/web` a visual pass in a real browser at 375px and 1440px, in both token
       sets, against docs/design/web.md §2.1. The client has been verified by build, unit tests and
       live API calls, but not yet looked at. `python manage.py seed_demo` provides the data (T022).
+      Verify:  Playwright Chromium against `runserver` + `seed_demo`: 20 screens (sign-in, register,
+               teams, team detail, dialogs, training, 404, sidebar, focus, forced empty and error
+               states, both player profiles) at 375px and 1440px in both token sets; plus a width
+               sweep of the table screens at 320–1440px for page or table overflow
+      Done:    no page or table clips at any swept width; secondary table columns hide by card
+               width (container queries) instead of scrolling the actions off-screen; the page no
+               longer scrolls sideways at 768–900px; the header separator is centred; an HTML
+               error body is never printed into the error state; the 404 link keeps link semantics.
+               Theme unchanged.
 - [x] T020 [POL] Sweep for placeholders: no `TODO`/`FIXME`/stub bodies/hard-coded sample data
       remain outside of tasks that explicitly declared them, and each declared one has an open
       follow-up task ID.

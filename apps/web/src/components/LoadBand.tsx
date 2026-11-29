@@ -36,9 +36,9 @@ export function LoadBand({ value, max, label, index = 0, className }: LoadBandPr
   const width = grown ? `${ratio === 0 ? 0 : Math.max(ratio * 100, 2)}%` : '0%'
 
   return (
-    <div className={cn('flex items-center gap-3', className)}>
+    <div className={cn('flex items-center gap-2 @xl:gap-3', className)}>
       <div
-        className="bg-muted relative h-1.5 min-w-16 flex-1 overflow-hidden rounded-full"
+        className="bg-muted relative h-1.5 w-8 shrink-0 overflow-hidden rounded-full @2xs:w-12 @xl:w-auto @xl:min-w-16 @xl:flex-1"
         role="presentation"
       >
         <div
@@ -46,7 +46,7 @@ export function LoadBand({ value, max, label, index = 0, className }: LoadBandPr
           style={{ width, transitionDelay: `${Math.min(index, 12) * 24}ms` }}
         />
       </div>
-      <span className="tabular text-muted-foreground min-w-14 text-right font-mono text-xs">
+      <span className="tabular text-muted-foreground min-w-4 text-right @xl:min-w-14 font-mono text-xs">
         {label}
       </span>
     </div>

@@ -10,7 +10,7 @@ export function NotFoundPage() {
       <p className="text-muted-foreground mx-auto mt-2 max-w-sm text-sm">
         That address doesn't match a screen in OnyxFlow.
       </p>
-      <Button variant="outline" className="mt-8" render={<Link to="/" />}>
+      <Button variant="outline" className="mt-8" nativeButton={false} render={<Link to="/" />}>
         Back to your board
       </Button>
     </div>

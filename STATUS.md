@@ -3,7 +3,7 @@
 > Source of truth for "what's going on right now." Read first, update last. Treat updating it as
 > part of "done."
 
-_Last updated: 2026-08-12 — by Katlego (via Claude)_
+_Last updated: 2026-11-29 — by Katlego (via Claude)_
 
 ---
 
@@ -30,18 +30,15 @@ _Last updated: 2026-08-12 — by Katlego (via Claude)_
 
 | Lane | Owner | AI | Status |
 |------|-------|----|--------|
-| `web` | Katlego | Claude | ✅ merged to `main` (PR #1, #2) — T001–T014, T020–T023 done; unverified in a browser (T019) |
+| `web` | Katlego | Claude | 🟡 PR open (`fix/web-visual-pass-t019`) — T019 visual pass; T001–T014, T020–T023 merged |
 | `api` | — | — | free — T015–T018 open (all hardening) |
 | `docs` | — | — | free |
 
 ## ⏭️ Next action
 
-1. Look at the client in a browser (T019) — the one outstanding piece of verification. Run
-   `python manage.py seed_demo`, then `npm run dev`, and sign in as `ada`. The password is
-   whatever `SEED_DEMO_PASSWORD` was set to, defaulting to `changeme-local-demo`; the command
-   prints it either way.
-   No Chromium-family browser is installed on this machine; Firefox is.
-2. Work T015–T017 before this is exposed anywhere but localhost.
+1. Review and merge the T015/T016 and T019 PRs. Playwright's Chromium is installed under
+   `~/.cache/ms-playwright` if the client needs another look in a real browser.
+2. Decide T017 before this is exposed anywhere but localhost (T015/T016 are in review).
 3. T018 is a product decision, not a bug: decide what a coach's team list should contain.
 
 ## 🗓️ Timeline to `TBD`
@@ -108,10 +105,13 @@ _Last updated: 2026-08-12 — by Katlego (via Claude)_
   stronger and need a backend cookie strategy this lane doesn't own (docs/design/web.md §8).
 - **`PlayerProfile.height` has no unit and no validation.** The client displays the number it is
   given rather than inventing "cm".
-- **The client has not been looked at in a browser** (T019). Verified by `tsc`, 29 unit tests, a
-  full-app mount test and live calls against `runserver` — none of which is a visual pass. This
-  matters more since the re-theme: "the tokens are the kit's values" is a fact I checked, "it looks
-  like the kit" is not.
+- **Phone tables drop columns.** Since T019, secondary table columns (owner, created, players,
+  club, and the session's team on the narrowest cards) hide by card width rather than scrolling.
+  The data is still on the detail screens, but a phone user sees less of it at a glance; a stacked
+  card layout for phones is the alternative if that is not acceptable.
+- **Saving the profile form untouched clears the height.** The current height is only the input's
+  placeholder, and a blank save clears it, as the card's copy says. Deliberate, but easy to do by
+  accident.
 - **shadcn/ui now ships on Base UI, not Radix**, which `docs/architecture-defaults.md` §3 still
   names. The deviation is recorded in docs/design/web.md §8; the defaults doc is the thing that's
   out of date.
@@ -154,3 +154,7 @@ _Last updated: 2026-08-12 — by Katlego (via Claude)_
   gate fails on source that is on disk but not in the repository. Verified by reproducing the PR #2
   incident in a throwaway clone: typecheck, 29 tests and build all stay green there, and only the
   new sweep catches it.
+- 2026-11-29 — Katlego (via Claude) — T019: first real-browser pass (Playwright Chromium), 20 screens
+  at 375px and 1440px in both token sets. Fixed table clipping at phone widths (Training's edit and
+  delete buttons were off-screen), sideways page scroll at 768–900px, a misplaced header separator,
+  raw HTML in the error state (test-first, 2 tests failed first), and the 404 link's semantics.

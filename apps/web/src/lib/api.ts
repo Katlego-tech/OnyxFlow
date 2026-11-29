@@ -41,7 +41,10 @@ export class SessionExpiredError extends ApiError {
  * act on, without inventing wording the server didn't send.
  */
 export function describeApiError(status: number, payload: unknown): string {
-  if (typeof payload === 'string' && payload.trim()) return payload
+  // A proxy or Django debug page arrives as HTML; never show markup to a person.
+  if (typeof payload === 'string' && payload.trim() && !payload.trim().startsWith('<')) {
+    return payload
+  }
 
   if (payload && typeof payload === 'object') {
     const record = payload as Record<string, unknown>
