@@ -3,7 +3,7 @@
 > Source of truth for "what's going on right now." Read first, update last. Treat updating it as
 > part of "done."
 
-_Last updated: 2026-08-12 — by Katlego (via Claude)_
+_Last updated: 2026-11-29 — by Katlego (via Claude)_
 
 ---
 
@@ -31,7 +31,7 @@ _Last updated: 2026-08-12 — by Katlego (via Claude)_
 | Lane | Owner | AI | Status |
 |------|-------|----|--------|
 | `web` | Katlego | Claude | ✅ merged to `main` (PR #1, #2) — T001–T014, T020–T023 done; unverified in a browser (T019) |
-| `api` | — | — | free — T015–T018 open (all hardening) |
+| `api` | Katlego | Claude | 🟡 PR open (`fix/api-hardening-t015-t016`) — T015, T016 done; T017, T018 await Katlego's decision |
 | `docs` | — | — | free |
 
 ## ⏭️ Next action
@@ -41,7 +41,7 @@ _Last updated: 2026-08-12 — by Katlego (via Claude)_
    whatever `SEED_DEMO_PASSWORD` was set to, defaulting to `changeme-local-demo`; the command
    prints it either way.
    No Chromium-family browser is installed on this machine; Firefox is.
-2. Work T015–T017 before this is exposed anywhere but localhost.
+2. Decide T017 before this is exposed anywhere but localhost (T015/T016 are in review).
 3. T018 is a product decision, not a bug: decide what a coach's team list should contain.
 
 ## 🗓️ Timeline to `TBD`
@@ -81,6 +81,8 @@ _Last updated: 2026-08-12 — by Katlego (via Claude)_
 ## 🛠️ Environment & access
 
 - Backend: `uv venv .venv && VIRTUAL_ENV=.venv uv pip install -r requirements-dev.txt`, then
+  `cp backend/.env.example backend/.env` (turns `DEBUG` on; without it the server refuses to start
+  with no `DJANGO_SECRET_KEY`), then
   `cd backend && ../.venv/bin/python manage.py migrate && ../.venv/bin/python manage.py runserver`.
   (`python3 -m venv` does not work on this machine — `python3.10-venv` is not installed. `uv` is.)
 - Client: `cd apps/web && npm install && npm run dev` → http://localhost:5173. Point it elsewhere
@@ -95,10 +97,12 @@ _Last updated: 2026-08-12 — by Katlego (via Claude)_
   endpoints and the unscoped `queryset=PlayerProfile.objects.all()` on the write fields need scoping.
 - **Seed accounts share a published password.** `seed_demo` raises rather than running with `DEBUG`
   off, which is the only thing stopping it reaching a real deployment. Don't weaken that check.
-- **`SECRET_KEY` is committed** in `backend/backend/settings.py`, `DEBUG = True`, and
-  `ALLOWED_HOSTS = ["*"]`. Fine on localhost, not fine anywhere else (T015).
-- **`CORS_ALLOW_ALL_ORIGINS = True`** with credentials allowed (T016). Left as-is deliberately —
-  changing it is a backend decision outside the `web` lane — but it should not survive a deploy.
+- **The old `SECRET_KEY` is burned.** T015 moved the key to `DJANGO_SECRET_KEY`, but the key that
+  used to be committed is still in git history (deliberately not rewritten). Any real deployment
+  must generate a fresh one; never reuse it.
+- **CORS still allows credentials** (`CORS_ALLOW_CREDENTIALS = True`). The client sends bearer
+  tokens, not cookies, so it does not need it; left unchanged by T016, which only replaced
+  allow-all with an allowlist.
 - **`GET /api/teams/{id}/` is readable by any authenticated user** (T017). `IsTeamOwner` allows all
   safe methods and the view adds no role check. The client never links to a team it didn't receive
   from `/api/teams/`, which is not a fix.
@@ -154,3 +158,7 @@ _Last updated: 2026-08-12 — by Katlego (via Claude)_
   gate fails on source that is on disk but not in the repository. Verified by reproducing the PR #2
   incident in a throwaway clone: typecheck, 29 tests and build all stay green there, and only the
   new sweep catches it.
+- 2026-11-29 — Katlego (via Claude) — T015/T016: settings read `DJANGO_DEBUG` (default off),
+  `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS` and `DJANGO_CORS_ALLOWED_ORIGINS` from the
+  environment or `backend/.env`. Eleven tests written first (one added after review); seven failed against the old settings for
+  the targeted reason (the seed guard and allowed-origin tests passed already, as expected). 31 green.

@@ -16,6 +16,9 @@ npm run dev        # http://localhost:5173
 The API is expected at `http://127.0.0.1:8000`. Point it elsewhere by copying `.env.example` to
 `.env.local` and setting `VITE_API_BASE_URL`.
 
+The API only accepts browser requests from origins in `DJANGO_CORS_ALLOWED_ORIGINS` (default: the Vite dev
+origins on port 5173).
+
 ```bash
 npm run typecheck  # tsc -b
 npm run lint       # oxlint
@@ -91,3 +94,5 @@ API accepts the wrong one happily, so `PlayerPicker.test.tsx` pins it.
 Every account shares one password, read from `SEED_DEMO_PASSWORD` and defaulting to
 `changeme-local-demo`. The command prints it when it finishes, and refuses to run with `DEBUG` off —
 these accounts are reachable by anyone who reads the source, so they must never exist anywhere real.
+`DEBUG` is off unless `DJANGO_DEBUG` says otherwise; for local work copy `backend/.env.example` to
+`backend/.env`, which turns it on.
