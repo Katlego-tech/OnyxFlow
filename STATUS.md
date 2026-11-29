@@ -106,7 +106,7 @@ _Last updated: 2026-11-29 — by Katlego (via Claude)_
 - **`PlayerProfile.height` has no unit and no validation.** The client displays the number it is
   given rather than inventing "cm".
 - **Phone tables drop columns.** Since T019, secondary table columns (owner, created, players,
-  club, and the session's team on the narrowest cards) hide by card width rather than scrolling.
+  club, the session's team, and the coach below a 320px screen) hide by card width rather than scrolling.
   The data is still on the detail screens, but a phone user sees less of it at a glance; a stacked
   card layout for phones is the alternative if that is not acceptable.
 - **Saving the profile form untouched clears the height.** The current height is only the input's
